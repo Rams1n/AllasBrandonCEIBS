@@ -1,0 +1,15 @@
+@model Equipment
+@{ ViewData["Title"] = "Edit Equipment"; }
+
+<h2>Edit Equipment</h2>
+<div class="card shadow-sm"><div class="card-body">
+    <form asp-action="Edit">
+        <partial name="_Form" model="Model" />
+        <div class="mt-4">
+            <button class="btn btn-primary">Save Changes</button>
+            <a class="btn btn-secondary" asp-action="Index">Back</a>
+        </div>
+    </form>
+</div></div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

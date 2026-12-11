@@ -1,0 +1,16 @@
+@model Category
+@{ ViewData["Title"] = "Delete Category"; }
+
+<h2 class="text-danger">Delete Category</h2>
+<div class="card border-danger shadow-sm col-md-6"><div class="card-body">
+    <p>Are you sure you want to delete <strong>@Model.Name</strong>?</p>
+    @if (Model.Equipments.Any())
+    {
+        <div class="alert alert-warning">This category has @Model.Equipments.Count equipment item(s) and cannot be deleted.</div>
+    }
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button class="btn btn-danger">Delete</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+    </form>
+</div></div>

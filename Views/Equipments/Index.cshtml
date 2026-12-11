@@ -1,0 +1,71 @@
+@model IEnumerable<Equipment>
+@{ ViewData["Title"] = "Equipments"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Equipments</h2>
+    <a class="btn btn-primary" asp-action="Create">+ Add Equipment</a>
+</div>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-md-5">
+                <input type="text" name="search" value="@ViewData["Search"]" class="form-control"
+                       placeholder="Search by item name or asset tag" />
+            </div>
+            <div class="col-md-4">
+                <select name="categoryId" class="form-select" asp-items="(SelectList)ViewData["CategoryId"]!">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button class="btn btn-outline-primary">Search / Filter</button>
+                <a class="btn btn-outline-secondary" asp-action="Index">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-dark">
+            <tr>
+                <th>Asset Tag</th><th>Item</th><th>Brand</th><th>Category</th>
+                <th>Unit Cost</th><th>Stock</th><th>Acquired</th><th>Status</th><th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><code>@item.AssetTag</code></td>
+                <td>@item.ItemName</td>
+                <td>@item.Brand</td>
+                <td><span class="badge bg-info text-dark">@item.Category?.Name</span></td>
+                <td>&#8369;@item.UnitCost.ToString("N2")</td>
+                <td>@item.AvailableStock / @item.TotalQuantity</td>
+                <td>@item.DateAcquired.ToString("yyyy-MM-dd")</td>
+                <td>
+                    @if (!item.IsOperational)
+                    { <span class="badge bg-danger">Under Repair</span> }
+                    else if (item.AvailableStock == 0)
+                    { <span class="badge bg-warning text-dark">Out of Stock</span> }
+                    else
+                    { <span class="badge bg-success">Available</span> }
+                </td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@item.Id">Details</a>
+                    <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                    <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="9" class="text-center text-muted py-4">No equipment found.</td></tr>
+        }
+        </tbody>
+    </table>
+    </div>
+</div>

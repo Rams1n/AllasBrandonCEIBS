@@ -1,0 +1,27 @@
+@model Borrower
+@{ ViewData["Title"] = "Borrower History"; }
+
+<h2>@Model.FullName <small class="text-muted">(@Model.IdNumber)</small></h2>
+
+<div class="card shadow-sm mt-3">
+    <div class="card-header">Borrowing History</div>
+    <table class="table mb-0">
+        <thead><tr><th>Equipment</th><th>Qty</th><th>Borrowed</th><th>Status</th></tr></thead>
+        <tbody>
+        @foreach (var r in Model.BorrowRecords.OrderByDescending(r => r.BorrowDate))
+        {
+            <tr>
+                <td>@r.Equipment?.AssetTag - @r.Equipment?.ItemName</td>
+                <td>@r.Quantity</td>
+                <td>@r.BorrowDate.ToString("yyyy-MM-dd HH:mm")</td>
+                <td><span class="badge @(r.IsReturned ? "bg-success" : "bg-warning text-dark")">@(r.IsReturned ? "Returned" : "Borrowed")</span></td>
+            </tr>
+        }
+        @if (!Model.BorrowRecords.Any())
+        {
+            <tr><td colspan="4" class="text-center text-muted py-3">No records.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+<a class="btn btn-secondary mt-3" asp-action="Index">Back</a>

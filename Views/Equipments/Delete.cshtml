@@ -1,0 +1,21 @@
+@model Equipment
+@{ ViewData["Title"] = "Delete Equipment"; }
+
+<h2 class="text-danger">Delete Equipment</h2>
+<div class="card border-danger shadow-sm col-md-7"><div class="card-body">
+    <dl class="row">
+        <dt class="col-sm-4">Asset Tag</dt><dd class="col-sm-8">@Model.AssetTag</dd>
+        <dt class="col-sm-4">Item</dt><dd class="col-sm-8">@Model.ItemName</dd>
+        <dt class="col-sm-4">Brand</dt><dd class="col-sm-8">@Model.Brand</dd>
+        <dt class="col-sm-4">Category</dt><dd class="col-sm-8">@Model.Category?.Name</dd>
+    </dl>
+    @if (Model.BorrowRecords.Any(r => !r.IsReturned))
+    {
+        <div class="alert alert-warning">This item is currently borrowed and cannot be deleted.</div>
+    }
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button class="btn btn-danger">Delete</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+    </form>
+</div></div>

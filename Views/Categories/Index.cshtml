@@ -1,0 +1,30 @@
+@model IEnumerable<Category>
+@{ ViewData["Title"] = "Categories"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Categories</h2>
+    <a class="btn btn-primary" asp-action="Create">+ New Category</a>
+</div>
+
+<div class="card shadow-sm">
+    <table class="table table-hover mb-0">
+        <thead class="table-dark"><tr><th>Name</th><th>Equipment Items</th><th class="text-end">Actions</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td><span class="badge bg-info text-dark">@item.Equipments.Count</span></td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                    <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="3" class="text-center text-muted py-4">No categories yet.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>

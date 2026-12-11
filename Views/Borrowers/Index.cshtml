@@ -1,0 +1,43 @@
+@model IEnumerable<Borrower>
+@{ ViewData["Title"] = "Borrowers"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Borrowers</h2>
+    <a class="btn btn-primary" asp-action="Create">+ Register Borrower</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="text" name="search" value="@ViewData["Search"]" class="form-control" placeholder="Search by name or ID number" />
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-outline-primary">Search</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Reset</a>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <table class="table table-hover mb-0">
+        <thead class="table-dark"><tr><th>Full Name</th><th>ID Number</th><th>Active Loans</th><th class="text-end">Actions</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            var active = item.BorrowRecords.Count(r => !r.IsReturned);
+            <tr>
+                <td>@item.FullName</td>
+                <td>@item.IdNumber</td>
+                <td><span class="badge @(active > 0 ? "bg-warning text-dark" : "bg-success")">@active</span></td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@item.Id">History</a>
+                    <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                    <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="4" class="text-center text-muted py-4">No borrowers found.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>

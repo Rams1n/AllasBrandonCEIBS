@@ -1,0 +1,36 @@
+@{ ViewData["Title"] = "Dashboard"; }
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg">
+        <div class="card stat-card shadow-sm border-primary h-100"><div class="card-body">
+            <div class="text-muted">Equipment Items</div><div class="display-6">@ViewBag.EquipmentCount</div></div></div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="card stat-card shadow-sm border-info h-100"><div class="card-body">
+            <div class="text-muted">Categories</div><div class="display-6">@ViewBag.CategoryCount</div></div></div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="card stat-card shadow-sm border-secondary h-100"><div class="card-body">
+            <div class="text-muted">Borrowers</div><div class="display-6">@ViewBag.BorrowerCount</div></div></div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="card stat-card shadow-sm border-warning h-100"><div class="card-body">
+            <div class="text-muted">Active Loans</div><div class="display-6">@ViewBag.ActiveLoans</div></div></div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="card stat-card shadow-sm border-danger h-100"><div class="card-body">
+            <div class="text-muted">Under Repair</div><div class="display-6">@ViewBag.UnderRepair</div></div></div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">Quick Actions</h5>
+        <a class="btn btn-primary me-2" asp-controller="Equipments" asp-action="Create">Add Equipment</a>
+        <a class="btn btn-outline-primary me-2" asp-controller="Categories" asp-action="Create">Add Category</a>
+        <a class="btn btn-outline-secondary me-2" asp-controller="Borrowers" asp-action="Create">Register Borrower</a>
+        <a class="btn btn-success" asp-controller="BorrowRecords" asp-action="Create">Borrow Item</a>
+    </div>
+</div>

@@ -1,0 +1,32 @@
+@model BorrowRecord
+@{ ViewData["Title"] = "Borrow Item"; }
+
+<h2>Borrow Item</h2>
+<div class="card shadow-sm col-md-7"><div class="card-body">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="BorrowerId" class="form-label"></label>
+            <select asp-for="BorrowerId" class="form-select" asp-items="(SelectList)ViewData["BorrowerId"]!">
+                <option value="">-- Select Borrower --</option>
+            </select>
+            <span asp-validation-for="BorrowerId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="EquipmentId" class="form-label"></label>
+            <select asp-for="EquipmentId" class="form-select" asp-items="(SelectList)ViewData["EquipmentId"]!">
+                <option value="">-- Select Equipment --</option>
+            </select>
+            <span asp-validation-for="EquipmentId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Quantity" class="form-label"></label>
+            <input asp-for="Quantity" class="form-control" />
+            <span asp-validation-for="Quantity" class="text-danger"></span>
+        </div>
+        <button class="btn btn-success">Borrow</button>
+        <a class="btn btn-secondary" asp-action="Index">Back</a>
+    </form>
+</div></div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
